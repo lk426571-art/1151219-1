@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>生日快樂！</title>
+  <title>告別 2026</title>
   <style>
     :root {
-      --pink: #ff7fa8;
-      --hot-pink: #ff4f87;
-      --cream: #fff8ef;
-      --ink: #5d3152;
-      --gold: #ffd166;
+      --night: #12264d;
+      --blue: #8bb8dc;
+      --snow: #f8fbff;
+      --gold: #ffd891;
+      --ink: #263858;
     }
 
     * { box-sizing: border-box; }
@@ -18,18 +18,59 @@
     body {
       margin: 0;
       min-height: 100vh;
+      overflow: hidden;
       display: grid;
       place-items: center;
-      overflow: hidden;
       font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
       color: var(--ink);
       background:
-        radial-gradient(circle at 18% 20%, rgba(255,255,255,.9) 0 3%, transparent 3.5%),
-        radial-gradient(circle at 82% 18%, rgba(255,255,255,.75) 0 2%, transparent 2.5%),
-        linear-gradient(145deg, #ffdce8 0%, #f7c6df 46%, #dccff5 100%);
+        linear-gradient(180deg, rgba(10,25,59,.18), rgba(10,25,59,.62)),
+        radial-gradient(circle at 75% 18%, rgba(255,255,255,.95) 0 2px, transparent 3px),
+        linear-gradient(180deg, #718caf 0%, #b9d1e5 52%, #edf5fb 52%, #fff 100%);
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      left: -10%;
+      right: -10%;
+      bottom: -18vh;
+      height: 53vh;
+      pointer-events: none;
+    }
+
+    body::before {
+      background:
+        linear-gradient(145deg, transparent 0 49%, rgba(232,240,247,.95) 50%) 0 0 / 46% 100%,
+        linear-gradient(215deg, transparent 0 49%, #dce9f3 50%) 100% 0 / 58% 100%;
+      opacity: .96;
+    }
+
+    body::after {
+      bottom: -30vh;
+      height: 58vh;
+      border-radius: 50% 50% 0 0;
+      background: radial-gradient(ellipse at center 10%, #fff 0 45%, #edf5fb 46% 67%, transparent 68%);
+    }
+
+    .mountains {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 34vh;
+      height: 38vh;
+      opacity: .68;
+      background:
+        linear-gradient(135deg, transparent 0 50%, #849bb4 51%) 0 100% / 34% 100% no-repeat,
+        linear-gradient(225deg, transparent 0 50%, #9eb3c8 51%) 34% 100% / 38% 100% no-repeat,
+        linear-gradient(135deg, transparent 0 50%, #738ba7 51%) 68% 100% / 42% 100% no-repeat;
+      pointer-events: none;
     }
 
     .scene {
+      position: relative;
+      z-index: 5;
       width: min(92vw, 760px);
       height: min(82vh, 600px);
       display: grid;
@@ -53,11 +94,11 @@
       position: absolute;
       inset: 0;
       border-radius: 24px;
-      background: #fffaf5;
+      background: #fdfefe;
       box-shadow:
-        0 30px 55px rgba(97, 54, 86, .28),
-        0 8px 0 #e4bdcf,
-        0 12px 0 rgba(92,48,78,.12);
+        0 30px 55px rgba(18,38,77,.38),
+        0 8px 0 #bdd0df,
+        0 12px 0 rgba(18,38,77,.18);
       transform: translateZ(-18px);
     }
 
@@ -70,19 +111,21 @@
       place-items: center;
       text-align: center;
       background:
-        linear-gradient(rgba(255,255,255,.72), rgba(255,255,255,.72)),
-        repeating-linear-gradient(45deg, #ffeaf1 0 12px, #fff 12px 24px);
+        linear-gradient(rgba(248,251,255,.76), rgba(248,251,255,.76)),
+        radial-gradient(circle at 20% 20%, #fff 0 2px, transparent 3px),
+        linear-gradient(155deg, #dceaf4, #f9fcff);
+      background-size: auto, 38px 38px, auto;
       transform: translateZ(-8px);
     }
 
     .inside::before {
       content: "";
       position: absolute;
-      width: 230px;
-      height: 230px;
+      width: 270px;
+      height: 270px;
+      border: 1px solid rgba(93,130,169,.18);
       border-radius: 50%;
-      background: rgba(255, 202, 218, .48);
-      filter: blur(1px);
+      box-shadow: 0 0 0 38px rgba(255,255,255,.24);
     }
 
     .message {
@@ -91,18 +134,28 @@
       padding: 20px;
     }
 
+    .message .year {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(15px, 3vw, 23px);
+      letter-spacing: 8px;
+      color: #7890ad;
+    }
+
     .message h1 {
-      margin: 0 0 8px;
+      margin: 4px 0 8px;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(38px, 8vw, 68px);
       line-height: .95;
-      color: var(--hot-pink);
-      text-shadow: 0 4px 0 #ffd1df;
+      color: #334e73;
+      text-shadow: 0 4px 0 #d9e6f2;
     }
 
     .message p {
-      margin: 12px 0 0;
-      font-size: clamp(15px, 2.4vw, 21px);
+      margin: 12px auto 0;
+      max-width: 390px;
+      font-size: clamp(15px, 2.4vw, 20px);
+      line-height: 1.7;
       letter-spacing: 2px;
     }
 
@@ -115,10 +168,11 @@
       transform-style: preserve-3d;
       transition: transform 1s cubic-bezier(.2,.75,.2,1);
       background:
-        radial-gradient(circle at 20% 15%, rgba(255,255,255,.8) 0 2px, transparent 3px),
-        linear-gradient(145deg, #ff91b5, #ff6399);
-      background-size: 34px 34px, auto;
-      box-shadow: inset -12px 0 24px rgba(168,55,105,.18);
+        radial-gradient(circle at 18% 16%, rgba(255,255,255,.95) 0 2px, transparent 3px),
+        radial-gradient(circle at 78% 25%, rgba(255,255,255,.75) 0 2px, transparent 3px),
+        linear-gradient(155deg, #31527e 0%, #6f94bd 58%, #b9cee1 100%);
+      background-size: 43px 43px, 57px 57px, auto;
+      box-shadow: inset -12px 0 24px rgba(10,28,60,.28);
       backface-visibility: hidden;
     }
 
@@ -127,106 +181,87 @@
     .cover::after {
       content: "";
       position: absolute;
-      inset: 0;
-      background: linear-gradient(100deg, rgba(255,255,255,.28), transparent 38%);
-      pointer-events: none;
+      left: -10%;
+      right: -10%;
+      bottom: -34px;
+      height: 108px;
+      border-radius: 50% 50% 0 0;
+      background: #f8fbff;
+      box-shadow: 0 -8px 18px rgba(255,255,255,.35);
     }
 
     .cover-content {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       height: 100%;
       display: grid;
       place-content: center;
       text-align: center;
       color: white;
-      text-shadow: 0 3px 8px rgba(156,38,89,.28);
+      text-shadow: 0 3px 10px rgba(12,32,68,.45);
     }
 
-    .gift {
-      width: 92px;
-      height: 92px;
-      margin: 0 auto 14px;
-      position: relative;
-      border-radius: 12px;
-      background: #fff0a8;
-      box-shadow: 0 13px 0 #e7b64e, 0 18px 24px rgba(119,45,77,.25);
-      transform: rotate(-3deg);
-    }
-
-    .gift::before {
-      content: "";
-      position: absolute;
-      width: 18px;
-      height: 92px;
-      left: 37px;
-      background: #ff6b96;
-    }
-
-    .gift::after {
-      content: "";
-      position: absolute;
-      width: 112px;
-      height: 20px;
-      left: -10px;
-      top: -16px;
-      border-radius: 5px;
-      background: #ff6b96;
-      box-shadow: 0 5px 0 #d94f7d;
-    }
-
-    .bow {
-      position: absolute;
-      z-index: 3;
-      width: 42px;
-      height: 28px;
-      left: 25px;
-      top: -39px;
-      border: 8px solid #fff8cc;
-      border-radius: 50% 50% 45% 45%;
-      transform: rotate(-24deg);
-    }
-
-    .bow::after {
-      content: "";
-      position: absolute;
-      width: 42px;
-      height: 28px;
-      left: 24px;
-      top: 5px;
-      border: 8px solid #fff8cc;
+    .moon {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 12px;
       border-radius: 50%;
-      transform: rotate(55deg);
+      background: #fff1bd;
+      box-shadow: 0 0 28px rgba(255,241,189,.72);
+    }
+
+    .pines {
+      position: absolute;
+      z-index: 2;
+      left: 18px;
+      bottom: 40px;
+      width: 0;
+      height: 0;
+      border-left: 22px solid transparent;
+      border-right: 22px solid transparent;
+      border-bottom: 78px solid #345c63;
+      filter: drop-shadow(72px 8px 0 #3d6970);
     }
 
     .cover-content h2 {
-      margin: 8px 0 4px;
-      font-size: clamp(28px, 6vw, 48px);
+      margin: 5px 0 2px;
+      font-size: clamp(27px, 6vw, 48px);
+    }
+
+    .cover-content .subtitle {
+      margin: 5px 0 0;
+      color: var(--gold);
+      letter-spacing: 5px;
+      font-size: clamp(12px, 2.4vw, 17px);
     }
 
     .hint {
       position: absolute;
-      bottom: 14px;
+      z-index: 4;
+      bottom: 8px;
       left: 0;
       right: 0;
-      font-size: 13px;
+      color: #59708a;
+      font-size: 12px;
       letter-spacing: 3px;
-      opacity: .9;
+      text-shadow: none;
     }
 
-    .sparkle {
+    .snow {
       position: fixed;
-      width: 8px;
-      height: 8px;
+      top: -20px;
+      width: var(--size);
+      height: var(--size);
       border-radius: 50%;
+      background: rgba(255,255,255,.92);
       pointer-events: none;
+      z-index: 3;
       animation: fall var(--duration) linear forwards;
-      z-index: 20;
     }
 
     @keyframes fall {
-      0% { transform: translateY(-10vh) rotate(0); opacity: 1; }
-      100% { transform: translateY(110vh) rotate(720deg); opacity: .15; }
+      0% { transform: translate3d(0,-5vh,0) rotate(0); opacity: .95; }
+      100% { transform: translate3d(var(--drift),105vh,0) rotate(300deg); opacity: .3; }
     }
 
     @media (max-height: 520px) {
@@ -235,19 +270,23 @@
   </style>
 </head>
 <body>
+  <div class="mountains" aria-hidden="true"></div>
   <main class="scene">
-    <section class="card" id="card" aria-label="生日小卡片，點擊打開">
+    <section class="card" id="card" aria-label="告別2026跨年小卡片，點擊打開">
       <div class="base"></div>
       <div class="inside">
         <div class="message">
-          <h1>生日快樂</h1>
-          <p>願今天充滿笑聲、驚喜與美好！</p>
+          <p class="year">2026 · 冬</p>
+          <h1>告別 2026</h1>
+          <p>感謝一路的故事與陪伴，<br>帶著回憶，迎向下一段晨光。</p>
         </div>
       </div>
       <div class="cover">
+        <div class="pines" aria-hidden="true"></div>
         <div class="cover-content">
-          <div class="gift"><span class="bow"></span></div>
-          <h2>有一份驚喜給你</h2>
+          <div class="moon"></div>
+          <h2>雪夜寄語</h2>
+          <p class="subtitle">告別・2026</p>
           <div class="hint">點一下打開</div>
         </div>
       </div>
@@ -262,8 +301,8 @@
       if (!opened) {
         opened = true;
         card.classList.add('open');
-        card.setAttribute('aria-label', '生日小卡片，已打開');
-        celebrate();
+        card.setAttribute('aria-label', '告別2026跨年小卡片，已打開');
+        snowFall(70);
       }
     });
 
@@ -281,22 +320,21 @@
       card.style.setProperty('--ry', '0deg');
     });
 
-    function celebrate() {
-      const colors = ['#ff4f87', '#ffd166', '#63d6c8', '#a78bfa', '#ffffff'];
-      for (let i = 0; i < 70; i++) {
-        const sparkle = document.createElement('i');
-        sparkle.className = 'sparkle';
-        sparkle.style.left = `${Math.random() * 100}vw`;
-        sparkle.style.top = `${-20 - Math.random() * 30}px`;
-        sparkle.style.background = colors[i % colors.length];
-        sparkle.style.setProperty('--duration', `${2.5 + Math.random() * 2.5}s`);
-        sparkle.style.animationDelay = `${Math.random() * .8}s`;
-        sparkle.style.width = sparkle.style.height = `${5 + Math.random() * 8}px`;
-        sparkle.style.borderRadius = i % 3 ? '50%' : '2px';
-        document.body.appendChild(sparkle);
-        setTimeout(() => sparkle.remove(), 5500);
+    function snowFall(count) {
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement('i');
+        flake.className = 'snow';
+        flake.style.left = `${Math.random() * 100}vw`;
+        flake.style.setProperty('--size', `${4 + Math.random() * 9}px`);
+        flake.style.setProperty('--duration', `${3 + Math.random() * 3}s`);
+        flake.style.setProperty('--drift', `${-70 + Math.random() * 140}px`);
+        flake.style.animationDelay = `${Math.random() * .9}s`;
+        document.body.appendChild(flake);
+        setTimeout(() => flake.remove(), 7000);
       }
     }
+
+    snowFall(28);
   </script>
 </body>
 </html>
